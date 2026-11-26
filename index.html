@@ -178,10 +178,14 @@
   /* ---------- catálogo: parede inclinada de telas ---------- */
   .wall{ position:relative; overflow:hidden; aspect-ratio:3/2; max-height:130svh; width:100%; margin-top:2rem; background:radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%); }
   .wall-grid{ position:absolute; left:50%; top:50%; width:118%; display:grid; grid-template-columns:repeat(4,1fr); gap:1.4vw; transform:translate(-50%,-50%) rotate(-30deg); }
-  .wall-col{ display:flex; flex-direction:column; gap:1.4vw; }
-  .wall-col:nth-child(odd){ transform:translateY(18%); }
-  .wall-col:nth-child(even){ transform:translateY(-6%); }
-  .wall-item{ position:relative; display:block; aspect-ratio:16/9; overflow:hidden; border-radius:.8vw; box-shadow:0 1.6vw 3vw -1vw rgba(0,0,0,.6); transition:transform .3s ease; }
+  .wall-col{ display:flex; flex-direction:column; align-self:center; }
+  /* esteira: o JS quadruplica cada coluna, então -25% fecha o ciclo sem emenda */
+  .wall-col.run{ animation:esteira 40s linear infinite; }
+  .wall-col.run:nth-child(even){ animation-direction:reverse; }
+  .wall-col.run:nth-child(n+3){ animation-delay:-13s; }
+  .wall-grid:hover .wall-col, .wall-grid:focus-within .wall-col{ animation-play-state:paused; }
+  @keyframes esteira{ to{ transform:translateY(-25%); } }
+  .wall-item{ position:relative; display:block; flex:none; margin-bottom:1.4vw; aspect-ratio:16/9; overflow:hidden; border-radius:.8vw; box-shadow:0 1.6vw 3vw -1vw rgba(0,0,0,.6); transition:transform .3s ease; }
   .wall-item img{ width:100%; height:100%; object-fit:cover; display:block; }
   .wall-item span{ position:absolute; left:0; right:0; bottom:0; padding:1.6em .8em .6em; font-weight:700; font-size:clamp(.6rem,1.1vw,1rem); color:#fff; background:linear-gradient(transparent, rgba(0,0,0,.85)); opacity:0; transition:opacity .3s ease; }
   .wall-item:hover, .wall-item:focus-visible{ transform:scale(1.07); z-index:2; }
@@ -593,6 +597,15 @@
   new IntersectionObserver(function(entries){
     entries.forEach(function(entry){ nav.classList.toggle('solid', !entry.isIntersecting); });
   }, { rootMargin: '-85% 0px 0px 0px' }).observe(hero);
+
+  // catálogo: cópias para a esteira (fora do teclado e do leitor de tela)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.wall-col').forEach(function(col){
+      var set=Array.from(col.children);
+      for(var i=0;i<3;i++) set.forEach(function(a){ var c=a.cloneNode(true); c.tabIndex=-1; c.setAttribute('aria-hidden','true'); col.appendChild(c); });
+      col.classList.add('run');
+    });
+  }
 
   /* reveal on scroll */
   var revealObserver = new IntersectionObserver(function(entries){
