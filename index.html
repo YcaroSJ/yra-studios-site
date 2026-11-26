@@ -183,7 +183,7 @@
   .wall-col.run{ animation:esteira 40s linear infinite; }
   .wall-col.run:nth-child(even){ animation-direction:reverse; }
   .wall-col.run:nth-child(n+3){ animation-delay:-13s; }
-  .wall-grid:hover .wall-col, .wall-grid:focus-within .wall-col{ animation-play-state:paused; }
+  .wall-grid:has(:focus-visible) .wall-col{ animation-play-state:paused; }
   @keyframes esteira{ to{ transform:translateY(-25%); } }
   .wall-item{ position:relative; display:block; flex:none; margin-bottom:1.4vw; aspect-ratio:16/9; overflow:hidden; border-radius:.8vw; box-shadow:0 1.6vw 3vw -1vw rgba(0,0,0,.6); transition:transform .3s ease; }
   .wall-item img{ width:100%; height:100%; object-fit:cover; display:block; }
