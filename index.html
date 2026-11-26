@@ -81,6 +81,8 @@
 
   /* ---------- hero: vídeo único de ponta a ponta, texto sobreposto no topo (fora do carro) ---------- */
   .hero{ position:relative; min-height:100svh; color:#17130f; display:flex; flex-direction:column; align-items:center; overflow:hidden; }
+  /* desktop: renderiza como se o navegador estivesse em 80% de zoom */
+  @media (min-width:1100px){ html{ zoom:.8; } .hero{ min-height:125svh; } }
   .hero-video{ position:absolute; inset:0; z-index:0; width:100%; height:100%; object-fit:cover; }
 
   /* no celular a tela é estreita e alta: object-fit:cover corta o carro nas laterais. */
@@ -308,6 +310,7 @@
         <span class="client-logo"><img class="always-white" src="Clientes/Arte%201_PNG.png" alt="HeyHub" loading="lazy"></span>
         <span class="client-logo"><img src="Clientes/vitoria-andrade.svg" alt="Dra. Vitória Andrade" loading="lazy"></span>
         <span class="client-logo"><img style="height:88px;max-width:none" src="Clientes/gdr.png" alt="GDR Gestão de Riscos" loading="lazy"></span>
+        <span class="client-logo"><img src="Clientes/kspericia.png" alt="KSPericia — Kárita Santana" loading="lazy"></span>
       </div>
     </div>
   </div>
@@ -522,6 +525,27 @@
         <div class="project-body">
           <span class="project-tag">Institucional</span>
           <h3>GDR Gestão de Riscos <span class="project-arrow">↗</span></h3>
+        </div>
+      </a>
+      <a class="project-card reveal" href="https://ycarosj.github.io/talissa-coelho-site/" target="_blank" rel="noopener">
+        <div class="project-thumb"><img src="media/catalogo-talissa.jpg" alt="Talissa Coelho" loading="lazy"><span class="project-thumb-num">07</span></div>
+        <div class="project-body">
+          <span class="project-tag">Institucional</span>
+          <h3>Talissa Coelho <span class="project-arrow">↗</span></h3>
+        </div>
+      </a>
+      <a class="project-card reveal" href="https://dravitoriaandrade.com.br" target="_blank" rel="noopener">
+        <div class="project-thumb"><img src="media/catalogo-vitoria.jpg" alt="Dra. Vitória Andrade" loading="lazy"><span class="project-thumb-num">08</span></div>
+        <div class="project-body">
+          <span class="project-tag">Institucional</span>
+          <h3>Dra. Vitória Andrade <span class="project-arrow">↗</span></h3>
+        </div>
+      </a>
+      <a class="project-card reveal" href="https://ycarosj.github.io/kspericia-site/" target="_blank" rel="noopener">
+        <div class="project-thumb"><img src="media/catalogo-kspericia.jpg" alt="KSPericia" loading="lazy"><span class="project-thumb-num">09</span></div>
+        <div class="project-body">
+          <span class="project-tag">Institucional</span>
+          <h3>KSPericia <span class="project-arrow">↗</span></h3>
         </div>
       </a>
     </div>
